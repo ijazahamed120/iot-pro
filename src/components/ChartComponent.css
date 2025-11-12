@@ -1,0 +1,35 @@
+/* Chart Component Styles */
+.chart-container {
+  position: relative;
+  width: 100%;
+  background: white;
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.dark .chart-container {
+  background: #1f2937;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* Dark mode chart adaptations */
+.dark .chart-container canvas {
+  filter: invert(0);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .chart-container {
+    padding: 0.75rem;
+    height: 250px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .chart-container {
+    padding: 0.5rem;
+    height: 200px !important;
+  }
+}

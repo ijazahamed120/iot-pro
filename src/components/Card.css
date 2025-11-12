@@ -1,0 +1,97 @@
+.card {
+  background: white;
+  border-radius: 15px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.dark .card {
+  background: #1f2937;
+  color: #f9fafb;
+}
+
+/* Padding variants */
+.card--padding-small {
+  padding: 1rem;
+}
+
+.card--padding-medium {
+  padding: 1.5rem;
+}
+
+.card--padding-large {
+  padding: 2rem;
+}
+
+/* Shadow variants */
+.card--shadow-small {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.card--shadow-medium {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.card--shadow-large {
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Hover effects */
+.card--hover {
+  cursor: pointer;
+}
+
+.card--hover:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+}
+
+/* Gradient border effect */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #8be9fd, #a1ffce);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.card--hover:hover::before {
+  opacity: 1;
+}
+
+/* Dark mode adjustments */
+.dark .card--shadow-small {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.dark .card--shadow-medium {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.dark .card--shadow-large {
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .card {
+    margin: 0.5rem;
+  }
+
+  .card--padding-small {
+    padding: 0.75rem;
+  }
+
+  .card--padding-medium {
+    padding: 1rem;
+  }
+
+  .card--padding-large {
+    padding: 1.25rem;
+  }
+}
