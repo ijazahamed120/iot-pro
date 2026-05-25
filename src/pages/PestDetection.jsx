@@ -218,7 +218,7 @@ const PestDetection = () => {
             </Card>
           )}
 
-          {result && healthStatus && (
+          {result && healthStatus !== null && healthStatus !== undefined && (
             <>
               {/* Health Status Card */}
               <Card className={`health-status-card ${healthStatus.binary ? 'health-status-card--healthy' : 'health-status-card--unhealthy'}`}>

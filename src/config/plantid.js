@@ -1,8 +1,9 @@
 // Plant.id API Configuration
 // Uses Plant.id API v3 for plant health assessment and disease detection
+// Set VITE_PLANTID_API_KEY in your .env file
 
 export const PLANTID_CONFIG = {
-  API_KEY: "aI8k7im3C2eoaK7NkaxorAnNd7Ci3IJSe3OUfXjDITk4keczVk",
+  API_KEY: import.meta.env.VITE_PLANTID_API_KEY || "",
 
   ENDPOINTS: {
     HEALTH_ASSESSMENT: "https://plant.id/api/v3/health_assessment",
@@ -26,6 +27,10 @@ export const fileToBase64 = (file) => {
 };
 
 export const assessPlantHealth = async (base64Images) => {
+  if (!PLANTID_CONFIG.API_KEY) {
+    throw new Error("Plant.id API key is not configured. Please set VITE_PLANTID_API_KEY in your .env file.");
+  }
+
   const response = await fetch(
     `${PLANTID_CONFIG.ENDPOINTS.HEALTH_ASSESSMENT}?details=local_name,description,treatment,cause`,
     {
