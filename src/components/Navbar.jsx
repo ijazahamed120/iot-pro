@@ -24,12 +24,14 @@ const Navbar = () => {
     { to: '/dashboard', label: 'Dashboard' },
     { to: '/doctors', label: 'Doctors' },
     { to: '/patients', label: 'Patients' },
+    { to: '/pest-detection', label: 'Pest Detection' },
     { to: '/reports', label: 'Reports' }
   ] : [
     { to: '/', label: 'Home' },
     { to: '/dashboard', label: 'Dashboard' },
     { to: '/doctors', label: 'Doctors' },
     { to: '/patients', label: 'Patients' },
+    { to: '/pest-detection', label: 'Pest Detection' },
     { to: '/reports', label: 'Reports' }
   ];
 

@@ -13,6 +13,7 @@ import Reports from './pages/Reports';
 import Analytics from './pages/Analytics';
 import Reminders from './pages/Reminders';
 import Profile from './pages/Profile';
+import PestDetection from './pages/PestDetection';
 import Navbar from './components/Navbar';
 import './App.css';
 
@@ -34,6 +35,7 @@ function App() {
     else if (path === '/analytics') title = 'Analytics - Smart Inhaler IoT System';
     else if (path === '/reminders') title = 'Reminders - Smart Inhaler IoT System';
     else if (path === '/profile') title = 'Profile - Smart Inhaler IoT System';
+    else if (path === '/pest-detection') title = 'Pest Detection - Smart Inhaler IoT System';
 
     document.title = title;
   }, []);
@@ -83,6 +85,10 @@ function App() {
               <Route
                 path="/profile"
                 element={isAuthenticated ? <Profile /> : <Navigate to="/login" />}
+              />
+              <Route
+                path="/pest-detection"
+                element={isAuthenticated ? <PestDetection /> : <Navigate to="/login" />}
               />
 
               {/* 404 route */}
