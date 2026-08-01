@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
 import LandingPage from './pages/LandingPage';
 import Login from './pages/Login';
@@ -14,7 +14,24 @@ import Analytics from './pages/Analytics';
 import Reminders from './pages/Reminders';
 import Profile from './pages/Profile';
 import Navbar from './components/Navbar';
+import VendorDashboard from './VendorDashboard';
 import './App.css';
+
+const AppShell = ({ children }) => {
+  const location = useLocation();
+  const isVendorPortal = location.pathname.startsWith('/vendor');
+
+  if (isVendorPortal) {
+    return <div className="App">{children}</div>;
+  }
+
+  return (
+    <div className="App">
+      <Navbar />
+      <main className="main-content">{children}</main>
+    </div>
+  );
+};
 
 function App() {
   const isAuthenticated = !!localStorage.getItem('user');
@@ -52,11 +69,10 @@ function App() {
   return (
     <ThemeProvider>
       <Router>
-        <div className="App">
-          <Navbar />
-          <main className="main-content">
+        <AppShell>
             <Routes>
               <Route path="/" element={<LandingPage />} />
+              <Route path="/vendor" element={<VendorDashboard />} />
               <Route path="/login" element={<Login />} />
               <Route path="/signup" element={<Signup />} />
               <Route path="/dashboard" element={<DashboardComponent />} />
@@ -88,8 +104,7 @@ function App() {
               {/* 404 route */}
               <Route path="*" element={<Navigate to="/" />} />
             </Routes>
-          </main>
-        </div>
+        </AppShell>
       </Router>
     </ThemeProvider>
   );
