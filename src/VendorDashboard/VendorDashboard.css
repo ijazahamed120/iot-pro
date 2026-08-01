@@ -1633,15 +1633,29 @@
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 640px) {
   .vd-topnav__inner {
     padding: 10px 14px;
-    gap: 10px;
+    gap: 8px;
   }
 
-  .vd-topnav__portal {
+  .vd-topnav__brand {
+    gap: 6px;
+  }
+
+  .vd-topnav__portal,
+  .vd-topnav__icon-btn:not([aria-label^='Notifications']),
+  .vd-topnav__profile {
     display: none;
   }
+
+  .vd-topnav__actions {
+    margin-left: auto;
+    gap: 4px;
+  }
+}
+
+@media (max-width: 480px) {
 
   .vd-stats-grid,
   .vd-sellers-grid,
